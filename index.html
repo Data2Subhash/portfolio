@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subhash B · Data Engineer</title>
+<meta name="description" content="Subhash B, data engineer in Hyderabad. Pipelines on Microsoft Fabric with PySpark, SQL and Delta Lake. Learning Databricks.">
+<link rel="icon" href="assets/logos/fabric.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Architects+Daughter&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF7EF; --side:#F5EFE3; --card:#FFFDF8; --ink:#1E2430; --soft:#4B5260; --muted:#8A8F98; --line:#E8E0D0;
+  --navy:#23406B; --clay:#C0532B; --bronze:#B87333; --silver:#8E98A6; --gold:#C9A227;
+  --hand:'Architects Daughter',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.hand{font-family:var(--hand)}
+
+/* layout: side rail + content */
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside.rail{position:sticky;top:0;height:100vh;background:var(--side);border-right:1px solid var(--line);padding:28px 22px;display:flex;flex-direction:column}
+.me{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.me .av{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.rail p{font-size:14px;color:var(--soft);margin:14px 0 24px}
+.rail nav a{display:flex;align-items:center;gap:11px;padding:8px 10px;margin:2px -10px;border-radius:8px;font-size:15px;color:var(--soft);transition:background .15s,color .15s}
+.rail nav a:hover{background:#EDE4D3;color:var(--ink)}
+.rail nav a.on{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.rail nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail .foot{margin-top:auto;display:flex;gap:10px}
+.rail .foot a{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center}
+.rail .foot img{width:17px;height:17px}
+.rail .status{font-size:13px;color:var(--soft);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.rail .status i{width:8px;height:8px;border-radius:50%;background:#3E9B63;box-shadow:0 0 0 3px #3E9B6322}
+
+main{max-width:900px;width:100%;margin:0 auto;padding:64px 56px 80px}
+section{padding-top:18px;margin-bottom:76px;scroll-margin-top:24px}
+h2{font-size:22px;font-weight:700;margin-bottom:6px;display:flex;align-items:baseline;gap:12px}
+h2 .note{font-family:var(--hand);font-weight:400;font-size:16px;color:var(--clay)}
+.lead{color:var(--soft);margin-bottom:24px}
+
+/* hello */
+.hello{display:grid;grid-template-columns:1fr 270px;gap:44px;align-items:center}
+.portrait{position:relative;margin:0}
+.portrait img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;border:6px solid #fff;box-shadow:0 1px 0 var(--line),0 18px 40px -18px rgba(30,36,48,.35);transform:rotate(1.5deg)}
+.portrait figcaption{position:absolute;left:-84px;bottom:30px;font-family:var(--hand);color:var(--clay);font-size:16px;transform:rotate(-6deg);display:flex;align-items:center;gap:4px}
+.portrait figcaption svg{width:34px;height:20px;stroke:var(--clay);fill:none;stroke-width:1.6;stroke-linecap:round}
+.proj-head{display:grid;grid-template-columns:1fr 230px;gap:28px;align-items:center;margin-bottom:22px}
+.proj-head .lead{margin-bottom:0}
+.hello h1{font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.hello h1 span{color:var(--navy)}
+.hello .who{font-size:19px;color:var(--soft);margin:12px 0 18px}
+.hello p{max-width:520px}
+.hello p + p{margin-top:12px}
+.hello b{font-weight:600}
+.doodle{position:relative}
+.doodle svg{width:100%;height:auto;overflow:visible}
+.doodle .say{position:absolute;left:4px;bottom:-26px;font-family:var(--hand);color:var(--clay);font-size:15px;transform:rotate(-3deg)}
+
+/* experience */
+.xp{display:flex;flex-direction:column;gap:18px}
+.co{display:grid;grid-template-columns:76px 1fr;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 24px 18px;transition:border-color .2s}
+.co:hover{border-color:#D6C9B0}
+.logo{width:72px;height:72px;background:#fff;border:5px solid #fff;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:6px;box-shadow:0 1px 0 var(--line),0 10px 22px -12px rgba(30,36,48,.35);transform:rotate(-3deg)}
+.co:nth-child(2) .logo{transform:rotate(2.5deg)}
+.logo img{width:100%;height:100%;object-fit:contain}
+.co-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.co-head h3{font-size:19px;font-weight:700}
+.co-head .meta{font-family:var(--hand);font-size:14.5px;color:var(--muted)}
+.roles{margin-top:8px;position:relative}
+.role{position:relative;padding:12px 0 12px 24px}
+.role::before{content:"";position:absolute;left:3px;top:20px;width:11px;height:11px;border-radius:50%;background:var(--card);border:2px solid #C9BBA0}
+.role::after{content:"";position:absolute;left:8px;top:35px;bottom:-16px;border-left:2px dashed #DCCFB6;transform-origin:top;transform:scaleY(var(--grow,1));transition:transform 1s ease .2s}
+.role:last-child::after{display:none}
+.role.now::before{border-color:var(--clay);background:var(--clay);box-shadow:0 0 0 4px #C0532B22}
+.r-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.role h4{font-size:16.5px;font-weight:700}
+.date{font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.date em{font-family:var(--hand);font-style:normal;font-size:15px;color:var(--clay);margin-left:8px}
+.role p{color:var(--soft);font-size:15px;margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font-size:12.5px;background:#F2ECE0;color:#5B5246;padding:2px 9px;border-radius:6px}
+
+/* projects */
+.filters{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.filters button{font:500 14px 'DM Sans',sans-serif;border:1px solid var(--line);background:var(--card);color:var(--soft);padding:6px 14px;border-radius:999px;cursor:pointer}
+.filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.proj{display:grid;grid-template-columns:250px 1fr;gap:22px;padding:20px;margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .2s,transform .2s}
+.proj:hover{border-color:#D6C9B0;transform:translateY(-2px)}
+.proj .pic{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in;padding:0;aspect-ratio:16/10}
+.proj .pic img{width:100%;height:100%;object-fit:contain}
+.proj .row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.proj h3{font-size:18.5px;font-weight:700}
+.who{font-family:var(--hand);font-size:14px}
+.who.me{color:var(--clay)} .who.team{color:var(--navy)}
+.proj p{color:var(--soft);font-size:15px;margin:6px 0 10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:12.5px;background:#F2ECE0;color:#5B5246;padding:2px 9px;border-radius:6px}
+.acts{display:flex;gap:16px;margin-top:12px;font-size:14.5px;font-weight:500}
+.acts a,.acts button{color:var(--navy);background:none;border:0;font:inherit;cursor:pointer;padding:0;border-bottom:1.5px solid #C9D3E3}
+.acts a:hover,.acts button:hover{border-color:var(--navy)}
+
+/* tools */
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools span{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:14.5px}
+.tools img{width:18px;height:18px;object-fit:contain}
+.tools .learn{border-style:dashed;border-color:var(--clay)}
+.tools .learn em{font-family:var(--hand);font-style:normal;color:var(--clay);font-size:13.5px}
+
+/* contact */
+.contact{background:var(--navy);color:#fff;border-radius:16px;padding:34px 34px 30px;position:relative;overflow:hidden}
+.contact h2{color:#fff}
+.contact p{color:#C9D3E3;max-width:520px}
+.contact .btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.contact .btns a{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);padding:10px 18px;border-radius:10px;font-weight:500;font-size:15px}
+.contact .btns a.alt{background:transparent;color:#fff;border:1px solid #ffffff55}
+.contact .btns img{width:17px;height:17px}
+.contact .btns a.alt img{filter:brightness(0) invert(1)}
+.contact .scribble{position:absolute;right:26px;top:22px;font-family:var(--hand);color:#F0C987;font-size:16px;transform:rotate(4deg)}
+footer.f{color:var(--muted);font-size:13.5px;margin-top:28px}
+
+/* viewer */
+dialog{border:0;border-radius:14px;padding:0;width:min(1160px,95vw);max-width:none;margin:auto;background:var(--card)}
+dialog::backdrop{background:rgba(30,36,48,.72)}
+.v-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.v-top b{font-size:17px}
+.v-x{border:0;background:none;font-size:26px;cursor:pointer;line-height:1;margin-left:14px}
+.v-img{max-height:80vh;overflow:auto;background:#fff}
+.v-img img{width:100%}
+
+
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hello h1{animation:up .7s ease both}
+.hello .who{animation:up .7s ease .12s both}
+.hello p{animation:up .7s ease .24s both}
+.hello p+p{animation-delay:.34s}
+.portrait{animation:up .8s ease .2s both}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .co:not(.in) .role::after{transform:scaleY(0)}
+.js .co:not(.in) .role::before{transform:scale(0)}
+.role::before{transition:transform .4s ease .3s}
+.proj .pic img{transition:transform .45s ease}
+.proj:hover .pic img{transform:scale(1.045)}
+#doodle .ink path{transition:stroke-dashoffset 1.1s ease}
+#doodle .bars{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)}
+.doodle.go #doodle .bars{animation:grow .7s cubic-bezier(.2,.8,.2,1.2) 1.3s both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+
+/* mobile */
+.topbar{display:none}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  aside.rail{display:none}
+  .topbar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:var(--side);border-bottom:1px solid var(--line);padding:12px 20px}
+  .topbar nav{display:flex;gap:16px;font-size:14.5px;color:var(--soft)}
+  main{padding:36px 20px 60px}
+  .hello{grid-template-columns:1fr}
+  .portrait{max-width:240px;margin-left:8px}
+  .portrait figcaption{left:auto;right:-86px;bottom:auto;top:24px;flex-direction:row-reverse}
+  .portrait figcaption svg{transform:scaleX(-1)}
+  .proj-head{grid-template-columns:1fr}
+  .doodle{max-width:230px;margin-bottom:24px}
+  .proj{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .topbar nav a:nth-child(n+3){display:none}
+  .hello h1{font-size:36px}
+  .co{grid-template-columns:1fr;padding:18px}
+  .logo{width:56px;height:56px}
+  .contact .scribble{display:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div class="topbar"><div class="me"><img class="av" src="assets/avatar.jpg" alt="">Subhash B</div><nav><a href="#projects">Projects</a><a href="#journey">Experience</a><a href="#tools">Tools</a><a href="#contact">Contact</a></nav></div>
+
+<div class="shell">
+<aside class="rail">
+  <div class="me"><img class="av" src="assets/avatar.jpg" alt="">Subhash B</div>
+  <p>Data engineer in Hyderabad. Building pipelines on Microsoft Fabric.</p>
+  <nav id="nav">
+    <a href="#hello" data-s="hello"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="#journey" data-s="journey"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 8"/></svg>Experience</a>
+    <a href="#projects" data-s="projects"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>Projects</a>
+    <a href="#tools" data-s="tools"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Tools</a>
+    <a href="#contact" data-s="contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact</a>
+  </nav>
+  <div class="foot-wrap" style="margin-top:auto">
+    <div class="foot">
+      <a href="https://www.linkedin.com/in/subhash-bala/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/logos/linkedin.svg" alt=""></a>
+      <a href="https://github.com/Data2Subhash" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/logos/github.svg" alt=""></a>    </div>
+  </div>
+</aside>
+
+<main>
+  <section id="hello" class="hello">
+    <div>
+      <h1>Hi, I'm <span>Subhash</span>.</h1>
+      <div class="who">Data engineer. I move data from messy to useful.</div>
+      <p>I build pipelines on <b>Microsoft Fabric</b> with <b>PySpark, SQL and Delta Lake</b>. My data comes from an app database, payment and ad APIs, Google Analytics and sales calls, and ends up in tables that sales, marketing and product teams use every day.</p>
+      <p>I started as a data analyst, and right now I'm learning <b>Databricks</b>.</p>
+    </div>
+    <figure class="portrait"><img src="assets/photo.jpg" alt="Subhash B" width="640" height="640"><figcaption>that's me<svg viewBox="0 0 34 20"><path d="M2 14 C10 4 20 4 30 9 M24 4 L31 9 L25 14"/></svg></figcaption></figure>
+  </section>
+
+  <section id="journey">
+    <h2 class="rv">Experience <span class="note">3+ years, 2 companies</span></h2>
+    <p class="lead">From analytics into data engineering.</p>
+    <div class="xp">
+      <div class="co rv">
+        <div class="logo"><img src="assets/logos/codebasics.svg" alt="Codebasics"></div>
+        <div class="co-body">
+          <div class="co-head"><h3>Codebasics</h3><span class="meta">Hyderabad &middot; 3 roles</span></div>
+          <div class="roles">
+            <div class="role now"><div class="r-top"><h4>Data and Product Analyst</h4><span class="date">Mar 2026 - present<em>&larr; now</em></span></div>
+              <p>Building Fabric pipelines for learner, payment, ad, web and call data.</p>
+              <div class="chips"><span>Microsoft Fabric</span><span>PySpark</span><span>Delta Lake</span><span>REST APIs</span></div></div>
+            <div class="role"><div class="r-top"><h4>Junior Data Analyst &amp; Product Associate</h4><span class="date">Aug 2024 - Feb 2026</span></div>
+              <p>Fabric dashboards for learner progress, and Power Automate flows that replaced manual work.</p>
+              <div class="chips"><span>Microsoft Fabric</span><span>Power BI</span><span>Power Automate</span></div></div>
+            <div class="role"><div class="r-top"><h4>Subject Matter Expert, part-time</h4><span class="date">Jul 2023 - Jul 2024</span></div>
+              <p>Remote. Helped data analytics learners with SQL, Power Query, DAX and data models.</p>
+              <div class="chips"><span>SQL</span><span>Power Query</span><span>DAX</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="co rv">
+        <div class="logo"><img src="assets/logos/deloitte.svg" alt="Deloitte"></div>
+        <div class="co-body">
+          <div class="co-head"><h3>Deloitte</h3><span class="meta">Hyderabad</span></div>
+          <div class="roles">
+            <div class="role"><div class="r-top"><h4>Junior Data Analyst</h4><span class="date">Mar 2024 - Jul 2024</span></div>
+              <p>Aligned data flow from a source database to a client system.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="proj-head"><div>
+    <h2 class="rv">Projects <span class="note">every one has a sketch, click it!</span></h2>
+    <p class="lead">Six pipelines running in production. Details are simplified and leave out company data.</p>
+    </div><div class="doodle" aria-hidden="true"><svg id="doodle" viewBox="0 0 260 210"></svg><div class="say">raw &rarr; clean &rarr; useful</div></div></div>
+    <div class="filters"><button class="on" data-f="all">All</button><button data-f="me">Built by me</button><button data-f="team">With my team</button></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="tools">
+    <h2 class="rv">Tools</h2>
+    <p class="lead">What I use day to day.</p>
+    <div class="tools" id="toolList"></div>
+  </section>
+
+  <section id="contact">
+    <div class="contact rv">
+      <span class="scribble">say hi!</span>
+      <h2>Let's talk</h2>
+      <p>Want to talk about data engineering, Fabric or one of these pipelines? A message on LinkedIn reaches me fastest.</p>
+      <div class="btns">
+        <a href="https://www.linkedin.com/in/subhash-bala/" target="_blank" rel="noopener"><img src="assets/logos/linkedin.svg" alt="">Message me on LinkedIn</a>
+        <a class="alt" href="https://github.com/Data2Subhash" target="_blank" rel="noopener"><img src="assets/logos/github.svg" alt="">GitHub</a>
+      </div>
+    </div>
+    <footer class="f">&copy; 2026 Subhash B</footer>
+  </section>
+</main>
+</div>
+
+<dialog id="viewer">
+  <div class="v-top"><b id="vTitle"></b><div class="acts" style="margin:0;align-items:center"><a id="vPdf" target="_blank" rel="noopener">Case study (PDF)</a><button class="v-x" id="vX" aria-label="Close" style="border:0">&times;</button></div></div>
+  <div class="v-img"><img id="vImg" alt=""></div>
+</dialog>
+
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+const L = f => 'assets/logos/' + f;
+const TOOLS = [["fabric.png","Microsoft Fabric"],["spark.svg","PySpark"],[null,"SQL"],["python.svg","Python"],["delta.svg","Delta Lake"],["mysql.svg","MySQL"],["postgresql.svg","PostgreSQL"],["bigquery.svg","BigQuery"],[null,"REST APIs"],["powerbi.svg","Power BI"],["powerautomate.svg","Power Automate"],["keyvault.svg","Azure Key Vault"],["git.svg","Git"]];
+document.getElementById('toolList').innerHTML = TOOLS.map(([i,n])=>`<span>${i?`<img src="${L(i)}" alt="">`:''}${n}</span>`).join('') +
+  `<span class="learn"><img src="${L('databricks.svg')}" alt="">Databricks <em>learning</em></span>`;
+
+const P = [
+ {s:"01-checkout-recovery",t:"Checkout Recovery Pipeline",who:"me",role:"built by me",one:"Every hour it joins 7 sources and hands sales a ranked list of learners who reached checkout but didn't pay. Revenue counts only when a real payment follows a real call.",tags:["Fabric","PySpark","Delta Lake","Power Automate","hourly"]},
+ {s:"02-learner-lakehouse",t:"Learner Lakehouse",who:"me",role:"built by me",one:"About 120 app tables loaded through Bronze, Silver and Gold into one clean row per learner. Incremental, and safe to rerun.",tags:["Fabric","PySpark","Delta Lake","MySQL","Key Vault"]},
+ {s:"03-hourly-payments",t:"Hourly Payments Pipeline",who:"me",role:"built by me",one:"Pulls payment attempts every hour and keeps one row per order with its best outcome, so sales can call back failed payments the same hour.",tags:["Fabric","Python","Delta Lake","hourly"]},
+ {s:"04-ad-spend",t:"Ad Spend: Meta + Google",who:"team",role:"co-built with a teammate",one:"Both ad platforms land in the same two tables every morning. The last 28 days are re-pulled each run because conversions arrive late.",tags:["Fabric","Python","Meta Ads API","Google Ads API","daily"]},
+ {s:"05-ga4-email-queue",t:"Website Visits to Email Queue",who:"team",role:"maintained with my team",one:"GA4 events from BigQuery, tied to logged-in learners, decide which of 5 emails each new learner gets next. Nobody gets the same email twice.",tags:["Fabric","BigQuery","GA4","daily"]},
+ {s:"06-sales-call-insights",t:"Sales Calls to Call-back List",who:"team",role:"worked on this",one:"Three times a day, new sales calls are transcribed, an LLM fills a fixed form, code checks every value, and a call-back list comes out.",tags:["Fabric","Python","Speech to text","LLM"]}
+];
+const list = document.getElementById('list');
+function render(f){
+  list.innerHTML = P.filter(p=>f==='all'||p.who===f).map((p,i)=>`
+  <article class="proj rv" style="--d:${(i%3)*.08}s">
+    <button class="pic" data-s="${p.s}" aria-label="Open the architecture sketch of ${p.t}"><img src="assets/diagrams/${p.s}.png" alt="Architecture sketch: ${p.t}" loading="lazy"></button>
+    <div>
+      <div class="row1"><h3>${p.t}</h3><span class="who ${p.who}">${p.role}</span></div>
+      <p>${p.one}</p>
+      <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+      <div class="acts"><button data-s="${p.s}">See the architecture</button><a href="assets/pdf/${p.s}.pdf" target="_blank" rel="noopener">Case study (PDF)</a></div>
+    </div>
+  </article>`).join('');
+  if(window.reveal) list.querySelectorAll('.rv').forEach(reveal);
+}
+render('all');
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.f);});
+
+const viewer = document.getElementById('viewer');
+list.addEventListener('click', e=>{
+  const b = e.target.closest('button[data-s]'); if(!b) return;
+  const p = P.find(x=>x.s===b.dataset.s);
+  document.getElementById('vTitle').textContent = p.t;
+  const im = document.getElementById('vImg'); im.src = `assets/diagrams/${p.s}.png`; im.alt = 'Architecture sketch: ' + p.t;
+  document.getElementById('vPdf').href = `assets/pdf/${p.s}.pdf`;
+  viewer.showModal();
+});
+document.getElementById('vX').onclick = () => viewer.close();
+viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+
+/* hand-drawn doodle: draws itself, then data flows through it */
+(function(){
+  if(!window.rough) return;
+  const svg=document.getElementById('doodle'), rc=rough.svg(svg), NS='http://www.w3.org/2000/svg';
+  const ink=document.createElementNS(NS,'g'); ink.setAttribute('class','ink'); svg.appendChild(ink);
+  const add=(el,parent=ink)=>parent.appendChild(el);
+  const o={roughness:1.3,stroke:'#1E2430',strokeWidth:1.6};
+  function cyl(x,y,c,label){
+    add(rc.rectangle(x,y+8,54,56,{...o,fill:c,fillStyle:'hachure',hachureGap:5,stroke:'none'}));
+    add(rc.line(x,y+8,x,y+64,o)); add(rc.line(x+54,y+8,x+54,y+64,o));
+    add(rc.ellipse(x+27,y+8,54,16,{...o,fill:'#FFFDF8',fillStyle:'solid'}));
+    add(rc.arc(x+27,y+64,54,16,0,Math.PI,false,o));
+    const t=document.createElementNS(NS,'text');t.setAttribute('x',x+27);t.setAttribute('y',y+86);t.setAttribute('text-anchor','middle');t.setAttribute('font-family',"'Architects Daughter',cursive");t.setAttribute('font-size','13');t.setAttribute('fill','#4B5260');t.textContent=label;svg.appendChild(t);
+  }
+  cyl(4,10,'#B87333','bronze'); cyl(102,10,'#8E98A6','silver'); cyl(200,10,'#C9A227','gold');
+  add(rc.line(62,44,96,44,o)); add(rc.linearPath([[88,38],[97,44],[88,50]],o));
+  add(rc.line(160,44,194,44,o)); add(rc.linearPath([[186,38],[195,44],[186,50]],o));
+  add(rc.curve([[227,104],[214,128],[186,140]],o)); add(rc.linearPath([[194,132],[185,141],[196,145]],o));
+  add(rc.rectangle(70,122,112,70,{...o,fill:'#FFFDF8',fillStyle:'solid'}));
+  const bars=document.createElementNS(NS,'g'); bars.setAttribute('class','bars'); svg.appendChild(bars);
+  [[84,176],[104,164],[124,150],[144,158],[164,140]].forEach(([x,y])=>add(rc.rectangle(x-4,y,10,186-y,{...o,fill:'#23406B',fillStyle:'solid',roughness:.9,strokeWidth:1}),bars));
+
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!still){
+    const paths=[...ink.querySelectorAll('path')];
+    paths.forEach((p,i)=>{const L=Math.ceil(p.getTotalLength()); p.style.strokeDasharray=L; p.style.strokeDashoffset=L; p.style.transitionDelay=(0.25+i*0.012)+'s';});
+    const box=svg.parentNode;
+    new IntersectionObserver((es,ob)=>{ if(!es[0].isIntersecting) return; ob.disconnect(); box.classList.add('go');
+      paths.forEach(p=>p.style.strokeDashoffset=0);
+      const t0=svg.getCurrentTime();
+    /* little data packets moving bronze -> silver -> gold -> dashboard */
+    [['M64 44 L94 44','#B87333',0],['M162 44 L192 44','#8E98A6',.6],['M227 104 Q214 128 188 139','#C9A227',1.2]].forEach(([d,c,off])=>{
+      const dot=document.createElementNS(NS,'circle'); dot.setAttribute('r','3.2'); dot.setAttribute('fill',c); dot.setAttribute('opacity','0');
+      dot.innerHTML=`<animateMotion dur="1.8s" begin="${t0+2+off}s" repeatCount="indefinite" path="${d}"/><animate attributeName="opacity" values="0;1;1;0" dur="1.8s" begin="${t0+2+off}s" repeatCount="indefinite"/>`;
+      svg.appendChild(dot);
+    });
+    },{threshold:.4}).observe(box);
+  } else svg.parentNode.classList.add('go');
+})();
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+window.reveal=el=>io.observe(el);
+document.querySelectorAll('.rv').forEach(reveal);
+document.querySelectorAll('#toolList span').forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i*0.03)+'s');reveal(el);});
+
+/* active section in the side rail */
+const links=[...document.querySelectorAll('#nav a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.dataset.s===e.target.id));}),{rootMargin:'-40% 0px -55% 0px'});
+['hello','journey','projects','tools','contact'].forEach(id=>so.observe(document.getElementById(id)));
+</script>
+</body>
+</html>
