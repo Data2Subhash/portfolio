@@ -121,6 +121,8 @@ h2 .note{font-family:var(--hand);font-weight:400;font-size:16px;color:var(--clay
 .contact .btns a.alt{background:transparent;color:#fff;border:1px solid #ffffff55}
 .contact .btns img{width:17px;height:17px}
 .contact .btns a.alt img{filter:brightness(0) invert(1)}
+.cv{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:9px 16px;border-radius:10px;background:var(--navy);color:#fff;font-weight:500;font-size:15px;text-decoration:none;transition:transform .2s}
+.cv:hover{transform:translateY(-2px)}
 .contact .scribble{position:absolute;right:26px;top:22px;font-family:var(--hand);color:#F0C987;font-size:16px;transform:rotate(4deg)}
 footer.f{color:var(--muted);font-size:13.5px;margin-top:28px}
 
@@ -201,7 +203,8 @@ dialog::backdrop{background:rgba(30,36,48,.72)}
   <div class="foot-wrap" style="margin-top:auto">
     <div class="foot">
       <a href="https://www.linkedin.com/in/subhash-bala/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/logos/linkedin.svg" alt=""></a>
-      <a href="https://github.com/Data2Subhash" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/logos/github.svg" alt=""></a>    </div>
+      <a href="https://github.com/Data2Subhash" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/logos/github.svg" alt=""></a>
+      <a href="assets/Subhash_B_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume" title="Resume" style="color:#23406B"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></a>    </div>
   </div>
 </aside>
 
@@ -212,6 +215,7 @@ dialog::backdrop{background:rgba(30,36,48,.72)}
       <div class="who">Data engineer. I move data from messy to useful.</div>
       <p>I build pipelines on <b>Microsoft Fabric</b> with <b>PySpark, SQL and Delta Lake</b>. My data comes from an app database, payment and ad APIs, Google Analytics and sales calls, and ends up in tables that sales, marketing and product teams use every day.</p>
       <p>I started as a data analyst, and right now I'm learning <b>Databricks</b>.</p>
+      <a class="cv" href="assets/Subhash_B_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Download my resume</a>
     </div>
     <figure class="portrait"><img src="assets/photo.jpg" alt="Subhash B" width="640" height="640"><figcaption>that's me<svg viewBox="0 0 34 20"><path d="M2 14 C10 4 20 4 30 9 M24 4 L31 9 L25 14"/></svg></figcaption></figure>
   </section>
@@ -273,6 +277,7 @@ dialog::backdrop{background:rgba(30,36,48,.72)}
       <div class="btns">
         <a href="https://www.linkedin.com/in/subhash-bala/" target="_blank" rel="noopener"><img src="assets/logos/linkedin.svg" alt="">Message me on LinkedIn</a>
         <a class="alt" href="https://github.com/Data2Subhash" target="_blank" rel="noopener"><img src="assets/logos/github.svg" alt="">GitHub</a>
+        <a class="alt" href="assets/Subhash_B_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Resume (PDF)</a>
       </div>
     </div>
     <footer class="f">&copy; 2026 Subhash B</footer>
