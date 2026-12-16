@@ -4,6 +4,8 @@
 
 **Data engineer in Hyderabad.** I build pipelines on Microsoft Fabric that move data from messy to useful.
 
+### [🌐 View the live site →](https://data2subhash.github.io/portfolio/)
+
 <img src="https://img.shields.io/badge/Microsoft%20Fabric-0F6CBD" alt="Microsoft Fabric">
 <img src="https://img.shields.io/badge/PySpark-E25A1C?logo=apachespark&logoColor=white" alt="PySpark">
 <img src="https://img.shields.io/badge/SQL-336791" alt="SQL">
